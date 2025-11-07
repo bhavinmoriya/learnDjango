@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; }
+        nav { background: #333; color: white; padding: 10px; margin-bottom: 20px; }
+        nav a { color: white; text-decoration: none; margin-right: 15px; }
+        .task { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .priority-high { border-left: 4px solid red; }
+        .priority-medium { border-left: 4px solid orange; }
+        .priority-low { border-left: 4px solid green; }
+        button, .btn { background: #007bff; color: white; padding: 8px 15px; border: none; cursor: pointer; text-decoration: none; display: inline-block; }
+        button:hover, .btn:hover { background: #0056b3; }
+        .delete { background: #dc3545; }
+        form { max-width: 500px; }
+        input, select, textarea { width: 100%; padding: 8px; margin: 5px 0 15px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'task_list' %}">Tasks</a>
+        {% if user.is_authenticated %}
+            <span style="float: right;">
+                Welcome, {{ user.username }} | 
+                <a href="{% url 'logout' %}">Logout</a>
+            </span>
+        {% else %}
+            <span style="float: right;">
+                <a href="{% url 'login' %}">Login</a> | 
+                <a href="{% url 'register' %}">Register</a>
+            </span>
+        {% endif %}
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

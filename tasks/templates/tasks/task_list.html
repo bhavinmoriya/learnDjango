@@ -1,0 +1,19 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<h1>My Tasks</h1>
+<a href="{% url 'task_create' %}" class="btn">+ New Task</a>
+
+{% for task in tasks %}
+<div class="task priority-{{ task.priority }}">
+    <h3>{{ task.title }}</h3>
+    <p>{{ task.description }}</p>
+    <p><strong>Priority:</strong> {{ task.get_priority_display }} | <strong>Status:</strong> {{ task.get_status_display }}</p>
+    {% if task.due_date %}<p><strong>Due:</strong> {{ task.due_date }}</p>{% endif %}
+    <a href="{% url 'task_update' task.pk %}" class="btn">Edit</a>
+    <a href="{% url 'task_delete' task.pk %}" class="btn delete">Delete</a>
+</div>
+{% empty %}
+<p>No tasks yet. Create your first task!</p>
+{% endfor %}
+{% endblock %}
