@@ -9,6 +9,12 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
+# settings.py
+from dotenv import load_dotenv
+import os
+
+load_dotenv()  # Load .env file
+SECRET_KEY = os.getenv('SECRET_KEY')
 
 from pathlib import Path
 
@@ -20,7 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-a@jgeamd8)t@o^rreg#k&%4&0!hfyo_ok8(@o=926oj(3rnog3'
+# SECRET_KEY = 'django-insecure-a@jgeamd8)t@o^rreg#k&%4&0!hfyo_ok8(@o=926oj(3rnog3'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
